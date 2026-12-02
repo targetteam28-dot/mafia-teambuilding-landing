@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Мафия и тимбилдинг в Варшаве</title>
-<meta name="description" content="Проводите мафию и кибертурниры для офиса в Варшаве. Напишите нам в Telegram.">
+<meta name="description" content="Мафия и кибертурниры для офиса в Варшаве · Mafia i turnieje e-sportowe dla firm w Warszawie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -72,6 +72,14 @@
   button.chip:hover{background:rgba(255,255,255,.22)}
   .chip.on{background:#fff;color:#111}
 
+  .feats{list-style:none;display:grid;gap:12px;margin-top:26px;font-size:14px;line-height:1.35;color:var(--soft)}
+  .feats li{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+  .feats li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .feats b{color:#fff;font-weight:600}
+  .lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--glass)}
+  .lang button{padding:8px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;transition:background .3s,color .3s}
+  .lang button.on{background:#fff;color:#111}
+
   .foot{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap;transition:color .3s}
   .foot:hover{color:#fff}
   .foot svg{width:16px;height:16px}
@@ -96,6 +104,8 @@
     .right .label{display:none}
     .chips{justify-content:flex-start}
     .chip{height:42px;min-width:42px}
+    .feats{width:100%;margin-top:6px;gap:10px}
+    .feats li{justify-content:flex-start}
     .text{margin:16px 0 0}
     .left .cta{display:none}
     .mcta{order:4;position:sticky;bottom:14px;z-index:6;margin-top:22px}
@@ -204,11 +214,12 @@
   <header class="top">
     <span></span>
     <nav class="nav">
-      <button data-go="mafia" class="on">Мафия</button>
-      <button data-go="team">Тимбилдинг</button>
-      <a data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener">Контакты</a>
+      <button data-go="mafia" class="on" data-i18n="navMafia">Мафия</button>
+      <button data-go="team" data-i18n="navTeam">Тимбилдинг</button>
+      <a data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" data-i18n="navContacts">Контакты</a>
     </nav>
     <div class="icons">
+      <div class="lang" role="group" aria-label="Язык / Język"><button type="button" data-lang="ru" class="on">RU</button><button type="button" data-lang="pl">PL</button></div>
       <a class="ic" data-track="InstagramClick" href="https://www.instagram.com/catharsis_gaming_club/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
       <a class="ic" data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg></a>
     </div>
@@ -218,99 +229,170 @@
   <section class="slide on" id="mafia" data-name="mafia">
     <div class="left">
       <div class="arrows"><button data-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button><button data-next aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button></div>
-      <div class="kicker">Для клубов и организаторов мафии</div>
-      <h1>Проводите мафию у&nbsp;нас</h1>
-      <p class="text">Приводите свой клуб — мы даём площадку: большой игровой стол, приглушённый свет и музыку под атмосферу. Вы ведёте игру, мы обо всём остальном.</p>
-      <a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Обсудить условия<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
+      <div class="kicker" data-i18n="mKicker">Для клубов и организаторов мафии</div>
+      <h1 data-i18n-html="mTitle">Проводите мафию у&nbsp;нас</h1>
+      <p class="text" data-i18n="mText">Приводите свой клуб — мы даём площадку: большой игровой стол, приглушённый свет и музыку под атмосферу. Вы ведёте игру, мы обо всём остальном.</p>
+      <a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg><span data-i18n="mCta">Рассчитать стоимость в Telegram</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <div class="center"><img class="obj" src="img/mafia.jpg" alt="Стол для мафии со свечами и масками"><div class="shadow"></div></div>
+    <div class="center"><img class="obj" src="img/mafia.jpg" alt="" data-i18n-alt="mAlt"><div class="shadow"></div></div>
     <div class="right">
-      <div><div class="big">∞</div><div class="big-sub">играете без ограничений</div></div>
-      <div class="label">Время игры</div>
-      <div class="chips"><span class="chip on">договорное</span></div>
-      <div class="label">Оплата</div>
-      <div class="chips"><span class="chip on">депозитом</span></div>
+      <div><div class="big">∞</div><div class="big-sub" data-i18n="mBigSub">играете без ограничений по времени</div></div>
+      <ul class="feats">
+        <li data-i18n-html="mF1">Время игры — <b>договорное</b></li>
+        <li data-i18n-html="mF2">Оплата — <b>депозитом</b></li>
+        <li data-i18n-html="mF3">Стоимость — <b>рассчитаем в Telegram</b></li>
+      </ul>
     </div>
-    <div class="mcta"><a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Обсудить условия в Telegram</a></div>
+    <div class="mcta"><a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg><span data-i18n="mCta">Рассчитать стоимость в Telegram</span></a></div>
   </section>
 
   <!-- ТИМБИЛДИНГ -->
   <section class="slide" id="team" data-name="team">
     <div class="left">
       <div class="arrows"><button data-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button><button data-next aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button></div>
-      <div class="kicker">Кибертурнир для офиса</div>
-      <h1>Чей отдел сильнее?</h1>
-      <p class="text">Корпоратив, который запомнят: команды из разных отделов, турнирная сетка, судейство и награждение кубком. Вы приводите коллег — мы проводим турнир.</p>
-      <a class="cta" data-goal="teambuilding" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Оставить заявку<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
+      <div class="kicker" data-i18n="tKicker">Кибертурнир для офиса</div>
+      <h1 data-i18n="tTitle">Чей отдел сильнее?</h1>
+      <p class="text" data-i18n="tText">Корпоратив, который запомнят: команды из разных отделов, турнирная сетка, судейство и награждение кубком. Вы приводите коллег — мы проводим турнир.</p>
+      <a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <div class="center"><img class="obj" src="img/teambuilding.jpg" alt="Коллеги радуются победе на кибертурнире"><div class="shadow"></div></div>
+    <div class="center"><img class="obj" src="img/teambuilding.jpg" alt="" data-i18n-alt="tAlt"><div class="shadow"></div></div>
     <div class="right">
-      <div><div class="big">10–60</div><div class="big-sub">человек в команде</div></div>
-      <div class="label">Выберите игру:</div>
-      <div class="chips" data-games><button class="chip on" data-game="CS2">CS2</button><button class="chip" data-game="Dota">Dota</button><button class="chip" data-game="FC">FC</button></div>
-      <div class="label">В финале</div>
-      <div class="chips"><span class="chip on">кубок 🏆</span></div>
+      <div><div class="big">10–60</div><div class="big-sub" data-i18n="tBigSub">участников турнира</div></div>
+      <ul class="feats">
+        <li data-i18n-html="tF1">Игры: <b>CS2 · Dota 2 · EA FC</b></li>
+        <li data-i18n-html="tF2"><b>Турнирная сетка</b> и судья</li>
+        <li data-i18n-html="tF3">В финале — <b>кубок 🏆</b></li>
+      </ul>
     </div>
-    <div class="mcta"><a class="cta" data-goal="teambuilding" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>Оставить заявку</a></div>
+    <div class="mcta"><a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span></a></div>
   </section>
 
   <div class="bottom">
-    <a class="foot" data-track="FindLocation" href="https://maps.google.com/?q=Al.+Jerozolimskie+63,+Warszawa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Al. Jerozolimskie 63, Варшава</a>
+    <a class="foot" data-track="FindLocation" href="https://maps.google.com/?q=Al.+Jerozolimskie+63,+Warszawa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="address">Al. Jerozolimskie 63, Варшава</span></a>
   </div>
 </main>
 
-<div class="quiz" id="quiz" hidden role="dialog" aria-modal="true" aria-label="Заявка на кибертурнир">
+<div class="quiz" id="quiz" hidden role="dialog" aria-modal="true">
   <div class="q-card">
-    <div class="q-top"><span class="q-step" id="qStep">Шаг 1 из 4</span><button class="q-close" type="button" aria-label="Закрыть">×</button></div>
+    <div class="q-top"><span class="q-step" id="qStep"></span><button class="q-close" type="button" aria-label="×">×</button></div>
     <div class="q-bar"><i id="qBar"></i></div>
     <form id="qForm" novalidate>
       <section class="q-pane on" data-key="people">
-        <h3>Сколько человек будет играть?</h3>
-        <div class="q-opts"><button type="button" data-v="10–20 человек">10–20 человек</button><button type="button" data-v="20–40 человек">20–40 человек</button><button type="button" data-v="40–60 человек">40–60 человек</button></div>
-      </section>
-      <section class="q-pane" data-key="when">
-        <h3>Когда планируете турнир?</h3>
-        <div class="q-opts"><button type="button" data-v="В этом месяце">В этом месяце</button><button type="button" data-v="В следующем месяце">В следующем месяце</button><button type="button" data-v="Пока выбираем дату">Пока выбираем дату</button></div>
-      </section>
-      <section class="q-pane" data-key="channel">
-        <h3>Как с вами удобнее связаться?</h3>
-        <div class="q-opts"><button type="button" data-v="Telegram">Telegram</button><button type="button" data-v="WhatsApp">WhatsApp</button><button type="button" data-v="Звонок">Звонок по телефону</button></div>
+        <h3 data-i18n="q1">Сколько человек будет играть?</h3>
+        <div class="q-opts"><button type="button" data-v="10–20 человек" data-i18n="p1">10–20 человек</button><button type="button" data-v="20–40 человек" data-i18n="p2">20–40 человек</button><button type="button" data-v="40–60 человек" data-i18n="p3">40–60 человек</button></div>
       </section>
       <section class="q-pane" data-key="contacts">
-        <h3>Куда прислать предложение?</h3>
+        <h3 data-i18n="q2">Куда прислать расчёт?</h3>
         <p class="q-sum" id="qSum"></p>
-        <label class="q-field"><span>Ваше имя</span><input id="qName" name="name" autocomplete="given-name" maxlength="60" placeholder="Например, Анна"></label>
-        <label class="q-field"><span id="qContactLabel">Телефон</span><input id="qContact" name="contact" autocomplete="tel" inputmode="tel" maxlength="60" placeholder="+48 ___ ___ ___"></label>
+        <label class="q-field"><span data-i18n="nameLabel">Ваше имя</span><input id="qName" name="name" autocomplete="given-name" maxlength="60" data-i18n-ph="namePh"></label>
+        <label class="q-field"><span data-i18n="contactLabel">Telegram или телефон</span><input id="qContact" name="contact" autocomplete="tel" maxlength="60" data-i18n-ph="contactPh"></label>
         <input class="q-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="q-err" id="qErr" role="alert"></div>
-        <button class="cta q-submit" type="submit" id="qSubmit">Отправить заявку</button>
-        <p class="q-note">Ответим в течение рабочего дня и пришлём варианты по формату и цене.</p>
+        <button class="cta q-submit" type="submit" id="qSubmit" data-i18n="submit">Получить расчёт</button>
+        <p class="q-note" data-i18n="note">Пришлём варианты формата и цену в течение рабочего дня.</p>
       </section>
       <section class="q-pane q-done" data-key="done">
         <div class="ok">✓</div>
-        <h3>Заявка отправлена!</h3>
-        <p id="qDoneText">Менеджер свяжется с вами в ближайшее время.</p>
-        <button class="cta" type="button" data-close>Хорошо</button>
+        <h3 data-i18n="doneTitle">Заявка отправлена!</h3>
+        <p data-i18n="doneText">Менеджер свяжется с вами в ближайшее время. Хотите быстрее — напишите нам в Telegram, ваши ответы уже вставлены в сообщение.</p>
+        <a class="cta" id="qDoneTg" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" data-i18n="writeTg">Написать в Telegram</a>
+        <button class="q-back" type="button" data-close data-i18n="close">Закрыть</button>
       </section>
       <section class="q-pane q-done" data-key="fail">
-        <h3>Не получилось отправить</h3>
-        <p>Напишите нам в Telegram — ваши ответы уже вставлены в сообщение.</p>
-        <a class="cta" id="qFallback" href="https://t.me/catharsisgaming" target="_blank" rel="noopener">Написать в Telegram</a>
+        <h3 data-i18n="failTitle">Не получилось отправить</h3>
+        <p data-i18n="failText">Напишите нам в Telegram — ваши ответы уже вставлены в сообщение.</p>
+        <a class="cta" id="qFallback" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" data-i18n="writeTg">Написать в Telegram</a>
       </section>
     </form>
-    <button class="q-back" type="button" id="qBack" hidden>← Назад</button>
+    <button class="q-back" type="button" id="qBack" hidden data-i18n="back">← Назад</button>
   </div>
 </div>
 
 <script>
-  var TG = 'https://t.me/catharsisgaming?text=';
-  var msg = {
-    mafia: function(){ return 'Здравствуйте, хочу провести мафию у вас. Подскажите условия'; },
-    teambuilding: function(){ return 'Здравствуйте, хочу заказать кибертурнир для команды (' + game + ')'; }
+  // ---------- Тексты RU / PL ----------
+  var I18N = {
+    ru: {
+      title: 'Мафия и тимбилдинг в Варшаве', navMafia: 'Мафия', navTeam: 'Тимбилдинг', navContacts: 'Контакты',
+      mKicker: 'Для клубов и организаторов мафии', mTitle: 'Проводите мафию у&nbsp;нас',
+      mText: 'Приводите свой клуб — мы даём площадку: большой игровой стол, приглушённый свет и музыку под атмосферу. Вы ведёте игру, мы обо всём остальном.',
+      mCta: 'Рассчитать стоимость в Telegram', mAlt: 'Стол для мафии со свечами и масками', mBigSub: 'играете без ограничений по времени',
+      mF1: 'Время игры — <b>договорное</b>', mF2: 'Оплата — <b>депозитом</b>', mF3: 'Стоимость — <b>рассчитаем в Telegram</b>',
+      tKicker: 'Кибертурнир для офиса', tTitle: 'Чей отдел сильнее?',
+      tText: 'Корпоратив, который запомнят: команды из разных отделов, турнирная сетка, судейство и награждение кубком. Вы приводите коллег — мы проводим турнир.',
+      tCta: 'Узнать цену за 1 минуту', tAlt: 'Коллеги радуются победе на кибертурнире', tBigSub: 'участников турнира',
+      tF1: 'Игры: <b>CS2 · Dota 2 · EA FC</b>', tF2: '<b>Турнирная сетка</b> и судья', tF3: 'В финале — <b>кубок 🏆</b>',
+      address: 'Al. Jerozolimskie 63, Варшава',
+      step: 'Шаг {n} из 2', stepDone: 'Готово', stepFail: 'Заявка', quizLabel: 'Расчёт стоимости кибертурнира',
+      q1: 'Сколько человек будет играть?', p1: '10–20 человек', p2: '20–40 человек', p3: '40–60 человек',
+      q2: 'Куда прислать расчёт?', nameLabel: 'Ваше имя', namePh: 'Например, Анна',
+      contactLabel: 'Telegram или телефон', contactPh: '@nickname или +48 ___ ___ ___',
+      submit: 'Получить расчёт', sending: 'Отправляем…', note: 'Пришлём варианты формата и цену в течение рабочего дня.',
+      doneTitle: 'Заявка отправлена!', doneText: 'Менеджер свяжется с вами в ближайшее время. Хотите быстрее — напишите нам в Telegram, ваши ответы уже вставлены в сообщение.',
+      writeTg: 'Написать в Telegram', close: 'Закрыть', back: '← Назад',
+      failTitle: 'Не получилось отправить', failText: 'Напишите нам в Telegram — ваши ответы уже вставлены в сообщение.',
+      errName: 'Напишите ваше настоящее имя — только буквы, например «Анна»',
+      errContact: 'Укажите ник в Telegram (например @anna_k) или мобильный номер Польши (+48) / Украины (+380)',
+      peopleSum: 'Участников: {v}',
+      tgMafia: 'Здравствуйте, хочу провести мафию у вас. Подскажите, пожалуйста, стоимость',
+      tgTeam: 'Здравствуйте, хочу заказать кибертурнир для команды.\nЛюдей: {people}\nИмя: {name}\nКонтакт: {contact}'
+    },
+    pl: {
+      title: 'Mafia i integracja firmowa w Warszawie', navMafia: 'Mafia', navTeam: 'Integracja', navContacts: 'Kontakt',
+      mKicker: 'Dla klubów i organizatorów mafii', mTitle: 'Organizujcie mafię u&nbsp;nas',
+      mText: 'Przyprowadźcie swój klub — my zapewniamy miejsce: duży stół do gry, przyciemnione światło i muzykę budującą klimat. Wy prowadzicie grę, my zajmujemy się resztą.',
+      mCta: 'Zapytaj o cenę na Telegramie', mAlt: 'Stół do gry w mafię ze świecami i maskami', mBigSub: 'gracie bez limitu czasu',
+      mF1: 'Czas gry — <b>do uzgodnienia</b>', mF2: 'Płatność — <b>w formie depozytu</b>', mF3: 'Cena — <b>wycenimy na Telegramie</b>',
+      tKicker: 'Turniej e-sportowy dla firmy', tTitle: 'Który dział jest najlepszy?',
+      tText: 'Integracja, którą wszyscy zapamiętają: drużyny z różnych działów, drabinka turniejowa, sędzia i wręczenie pucharu. Wy przyprowadzacie współpracowników — my prowadzimy turniej.',
+      tCta: 'Poznaj cenę w 1 minutę', tAlt: 'Współpracownicy cieszą się ze zwycięstwa w turnieju', tBigSub: 'uczestników turnieju',
+      tF1: 'Gry: <b>CS2 · Dota 2 · EA FC</b>', tF2: '<b>Drabinka turniejowa</b> i sędzia', tF3: 'W finale — <b>puchar 🏆</b>',
+      address: 'Al. Jerozolimskie 63, Warszawa',
+      step: 'Krok {n} z 2', stepDone: 'Gotowe', stepFail: 'Zgłoszenie', quizLabel: 'Wycena turnieju e-sportowego',
+      q1: 'Ile osób weźmie udział?', p1: '10–20 osób', p2: '20–40 osób', p3: '40–60 osób',
+      q2: 'Gdzie wysłać wycenę?', nameLabel: 'Imię', namePh: 'Np. Anna',
+      contactLabel: 'Telegram lub telefon', contactPh: '@nick lub +48 ___ ___ ___',
+      submit: 'Otrzymaj wycenę', sending: 'Wysyłamy…', note: 'Wyślemy propozycje formatu i cenę w ciągu dnia roboczego.',
+      doneTitle: 'Zgłoszenie wysłane!', doneText: 'Menedżer wkrótce się z Tobą skontaktuje. Chcesz szybciej? Napisz do nas na Telegramie — Twoje odpowiedzi są już w wiadomości.',
+      writeTg: 'Napisz na Telegramie', close: 'Zamknij', back: '← Wstecz',
+      failTitle: 'Nie udało się wysłać', failText: 'Napisz do nas na Telegramie — Twoje odpowiedzi są już w wiadomości.',
+      errName: 'Wpisz swoje prawdziwe imię — same litery, np. „Anna”',
+      errContact: 'Podaj nick na Telegramie (np. @anna_k) lub numer komórkowy z Polski (+48) / Ukrainy (+380)',
+      peopleSum: 'Uczestników: {v}',
+      tgMafia: 'Dzień dobry, chcę zorganizować u Was mafię. Ile to kosztuje?',
+      tgTeam: 'Dzień dobry, chcę zamówić turniej e-sportowy dla zespołu.\nOsób: {people}\nImię: {name}\nKontakt: {contact}'
+    }
   };
-  var game = 'CS2';
+  var lang = 'ru';
+  function t(k, vars){ var s = (I18N[lang][k] != null ? I18N[lang][k] : I18N.ru[k]) || ''; for(var v in (vars || {})) s = s.split('{' + v + '}').join(vars[v]); return s; }
+  function peopleLabel(v){ return t({'10–20 человек':'p1','20–40 человек':'p2','40–60 человек':'p3'}[v]) || v || '—'; }
+  function setLang(l, byUser){
+    lang = I18N[l] ? l : 'ru';
+    document.documentElement.lang = lang;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(function(e){ e.textContent = t(e.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(e){ e.innerHTML = t(e.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(e){ e.placeholder = t(e.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(e){ e.alt = t(e.dataset.i18nAlt); });
+    document.querySelectorAll('[data-lang]').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === lang); });
+    quiz.setAttribute('aria-label', t('quizLabel'));
+    try{ localStorage.setItem('lang', lang); }catch(e){}
+    if(history.replaceState){ var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
+    try{ if(window.clarity) clarity('set', 'lang', lang); }catch(e){}
+    updateLinks();
+    if(!quiz.hidden) goPane(curPane);
+    if(byUser) px('trackCustom', 'SwitchLanguage', {lang: lang});
+  }
+
+  // ---------- Слайды и ссылки ----------
+  var TG = 'https://t.me/catharsisgaming?text=';
+  var answers = {}, curPane = 'people';
+  var $ = function(id){ return document.getElementById(id); };
+  var quiz = $('quiz'), qForm = $('qForm');
+  function tgTeamText(){
+    return t('tgTeam', {people: peopleLabel(answers.people), name: $('qName').value.trim() || '—', contact: $('qContact').value.trim() || '—'});
+  }
   function updateLinks(){
-    document.querySelectorAll('.cta').forEach(function(a){ a.href = TG + encodeURIComponent(msg[a.dataset.goal]()); });
+    document.querySelectorAll('.cta[data-goal="mafia"]').forEach(function(a){ a.href = TG + encodeURIComponent(t('tgMafia')); });
   }
   var order = ['mafia','team'];
   var NAMES = {mafia:'Мафия', team:'Тимбилдинг', teambuilding:'Тимбилдинг'};
@@ -321,48 +403,36 @@
     document.body.dataset.slide = id;
     document.querySelectorAll('.slide').forEach(function(s){ s.classList.toggle('on', s.id === id); });
     document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === id); });
-    if(history.replaceState) history.replaceState(null, '', '#' + id);
+    if(history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + id);
     try{ if(window.clarity) clarity('set', 'format', id); }catch(e){}
-    // ViewContent — один раз на каждый формат за визит
     if(!seen[id]){ seen[id] = 1; px('track','ViewContent',{content_name:NAMES[id], content_category:id, content_type:'service'}); }
     if(byUser) px('trackCustom','SwitchFormat',{format:id});
   }
   function step(){ show(document.body.dataset.slide === 'mafia' ? 'team' : 'mafia', true); }
   document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ show(b.dataset.go, true); }; });
   document.querySelectorAll('[data-next],[data-prev]').forEach(function(b){ b.onclick = step; });
-  document.querySelectorAll('[data-game]').forEach(function(b){
-    b.onclick = function(){
-      game = b.dataset.game;
-      document.querySelectorAll('[data-game]').forEach(function(x){ x.classList.toggle('on', x === b); });
-      updateLinks();
-      px('track','CustomizeProduct',{content_name:'Кибертурнир', content_category:'teambuilding', game:game});
-    };
-  });
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick = function(){ if(b.dataset.lang !== lang) setLang(b.dataset.lang, true); }; });
   document.querySelectorAll('.cta[data-goal]').forEach(function(a){
     a.addEventListener('click', function(e){
       if(a.dataset.goal === 'teambuilding'){ e.preventDefault(); openQuiz(); return; }
-      var p = {content_name:NAMES[a.dataset.goal], content_category:a.dataset.goal};
+      var p = {content_name:NAMES[a.dataset.goal], content_category:a.dataset.goal, lang:lang};
       px('track','Lead', p);      // мафия: главная конверсия — переход в Telegram
       px('track','Contact', p);
     });
   });
 
-  // ---------- Квиз тимбилдинга ----------
-  var quiz = document.getElementById('quiz'), qForm = document.getElementById('qForm');
-  var panes = [].slice.call(quiz.querySelectorAll('.q-pane')), qi = 0, answers = {}, lastFocus;
-  var $ = function(id){ return document.getElementById(id); };
+  // ---------- Квиз тимбилдинга (2 шага) ----------
+  var panes = [].slice.call(quiz.querySelectorAll('.q-pane')), lastFocus;
+  var STEPS = ['people','contacts'];
   function goPane(key){
+    curPane = key;
     panes.forEach(function(p){ p.classList.toggle('on', p.dataset.key === key); });
-    var idx = ['people','when','channel','contacts'].indexOf(key);
-    if(idx >= 0){ qi = idx; $('qStep').textContent = 'Шаг ' + (idx + 1) + ' из 4'; $('qBar').style.width = ((idx + 1) * 25) + '%'; }
-    else { $('qStep').textContent = key === 'done' ? 'Готово' : 'Заявка'; $('qBar').style.width = '100%'; }
-    $('qBack').hidden = !(idx > 0);
+    var idx = STEPS.indexOf(key);
+    if(idx >= 0){ $('qStep').textContent = t('step', {n: idx + 1}); $('qBar').style.width = ((idx + 1) * 50) + '%'; }
+    else { $('qStep').textContent = key === 'done' ? t('stepDone') : t('stepFail'); $('qBar').style.width = '100%'; }
+    $('qBack').hidden = idx !== 1;
     if(key === 'contacts'){
-      var tg = answers.channel === 'Telegram';
-      $('qContactLabel').textContent = tg ? 'Ник в Telegram или мобильный номер' : 'Мобильный номер' + (answers.channel === 'WhatsApp' ? ' (WhatsApp)' : '') + ' — Польша или Украина';
-      $('qContact').placeholder = tg ? '@nickname или +48 / +380' : '+48 ___ ___ ___ или +380 __ ___ __ __';
-      $('qContact').inputMode = tg ? 'text' : 'tel';
-      $('qSum').textContent = [answers.people, answers.when, game].join(' · ');
+      $('qSum').textContent = t('peopleSum', {v: peopleLabel(answers.people)});
       setTimeout(function(){ $('qName').focus(); }, 50);
     }
   }
@@ -370,8 +440,8 @@
     lastFocus = document.activeElement;
     quiz.hidden = false; requestAnimationFrame(function(){ quiz.classList.add('open'); });
     document.body.style.overflow = 'hidden';
-    if(!panes.some(function(p){ return p.classList.contains('on') && (p.dataset.key === 'done'); })) goPane(['people','when','channel','contacts'][qi]);
-    px('trackCustom','QuizStart',{content_category:'teambuilding', game:game});
+    goPane(curPane);
+    px('trackCustom','QuizStart',{content_category:'teambuilding', lang:lang});
     var b = quiz.querySelector('.q-pane.on button, .q-pane.on input'); if(b) b.focus();
   }
   function closeQuiz(){
@@ -385,18 +455,14 @@
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !quiz.hidden) closeQuiz(); });
   quiz.querySelectorAll('.q-opts button').forEach(function(b){
     b.onclick = function(){
-      var pane = b.closest('.q-pane'), key = pane.dataset.key;
-      answers[key] = b.dataset.v;
-      pane.querySelectorAll('button').forEach(function(x){ x.classList.toggle('sel', x === b); });
-      setTimeout(function(){ goPane(['people','when','channel','contacts'][['people','when','channel'].indexOf(key) + 1]); }, 180);
+      answers.people = b.dataset.v;
+      b.closest('.q-pane').querySelectorAll('button').forEach(function(x){ x.classList.toggle('sel', x === b); });
+      px('trackCustom','QuizStep',{step:1, people:answers.people});
+      setTimeout(function(){ goPane('contacts'); }, 180);
     };
   });
-  $('qBack').onclick = function(){ if(qi > 0) goPane(['people','when','channel','contacts'][qi - 1]); };
+  $('qBack').onclick = function(){ goPane('people'); };
 
-  function tgFallbackText(){
-    return 'Здравствуйте, хочу заказать кибертурнир для команды.\nЛюдей: ' + (answers.people || '—') + '\nКогда: ' + (answers.when || '—') +
-      '\nИгра: ' + game + '\nИмя: ' + $('qName').value.trim() + '\nКонтакт: ' + $('qContact').value.trim();
-  }
   // ---- Проверка имени и контакта (та же логика, что на сервере) ----
   var PL = ['45','50','51','53','57','60','66','69','72','73','78','79','88'];
   var UA = ['39','50','63','66','67','68','73','89','91','92','93','94','95','96','97','98','99'];
@@ -423,7 +489,7 @@
   }
   var LT = "A-Za-zÀ-žА-Яа-яЁёІіЇїЄєҐґ";
   var NAME_RE = new RegExp('^[' + LT + ']+(?:[ \'’-][' + LT + ']+)*$');
-  var BAD_NAME = /^(?:test|тест|нет|no|name|имя|аноним|anon|user|admin|asd.*|qwe.*|zxc.*|йцу.*|фыв.*|ячс.*)$/i;
+  var BAD_NAME = /^(?:test|тест|нет|no|name|имя|imię|imie|аноним|anon|user|admin|asd.*|qwe.*|zxc.*|йцу.*|фыв.*|ячс.*)$/i;
   var SWEAR = /(х[уy][йияеёю]|пизд|бля|[её]бал|[её]бан|еблан|сук[аи]$|залуп|fuck|shit|bitch|cunt|kurw|chuj)/i;
   function normName(s){
     var v = String(s || '').trim().replace(/\s+/g, ' ');
@@ -431,66 +497,60 @@
     if(!/[aeiouyąęóаеёиоуыэюяіїє]/i.test(v) || BAD_NAME.test(v) || SWEAR.test(v)) return null;
     return v;
   }
-  function normContact(channel, s){
-    return normPhone(s) || (channel === 'Telegram' ? normTelegram(s) : null);
-  }
-  function bad(id, text){
-    $(id).classList.add('bad'); $('qErr').textContent = text; $(id).focus();
-  }
+  function normContact(s){ return normPhone(s) || normTelegram(s); }
+  function bad(id, text){ $(id).classList.add('bad'); $('qErr').textContent = text; $(id).focus(); }
   ['qName','qContact'].forEach(function(id){
     $(id).addEventListener('input', function(){ $(id).classList.remove('bad'); $('qErr').textContent = ''; });
   });
-  $('qContact').addEventListener('blur', function(){
-    var v = normContact(answers.channel, $('qContact').value); if(v) $('qContact').value = v;
-  });
+  $('qContact').addEventListener('blur', function(){ var v = normContact($('qContact').value); if(v) $('qContact').value = v; });
 
   qForm.addEventListener('submit', function(e){
     e.preventDefault();
-    if(!answers.people || !answers.when || !answers.channel){ goPane(!answers.people ? 'people' : !answers.when ? 'when' : 'channel'); return; }
-    var name = normName($('qName').value), contact = normContact(answers.channel, $('qContact').value);
+    if(!answers.people){ goPane('people'); return; }
+    var name = normName($('qName').value), contact = normContact($('qContact').value);
     $('qName').classList.toggle('bad', !name);
     $('qContact').classList.toggle('bad', !contact);
-    if(!name) return bad('qName', 'Напишите ваше настоящее имя — только буквы, например «Анна»');
-    if(!contact) return bad('qContact', answers.channel === 'Telegram'
-      ? 'Укажите ник в Telegram (например @anna_k) или мобильный номер Польши (+48) / Украины (+380)'
-      : 'Укажите мобильный номер Польши (+48 …) или Украины (+380 …)');
+    if(!name) return bad('qName', t('errName'));
+    if(!contact) return bad('qContact', t('errContact'));
     $('qName').value = name; $('qContact').value = contact;
     var digits = contact.charAt(0) === '+' ? contact.replace(/\D/g, '') : '';
     $('qErr').textContent = '';
-    var btn = $('qSubmit'); btn.disabled = true; btn.textContent = 'Отправляем…';
-    var data = {people: answers.people, when: answers.when, channel: answers.channel, game: game, name: name, contact: contact,
-      page: location.href, website: qForm.website.value};
-    var leadParams = {content_name:'Тимбилдинг', content_category:'teambuilding', game:game, people:answers.people, when:answers.when, channel:answers.channel};
+    var btn = $('qSubmit'); btn.disabled = true; btn.textContent = t('sending');
+    var data = {people: answers.people, name: name, contact: contact, lang: lang, page: location.href, website: qForm.website.value};
+    var leadParams = {content_name:'Тимбилдинг', content_category:'teambuilding', people:answers.people, lang:lang};
     var user = {ph: digits.length >= 7 ? digits : undefined, fn: name};
+    var tgHref = TG + encodeURIComponent(tgTeamText());
+    $('qDoneTg').href = tgHref; $('qFallback').href = tgHref;
     fetch('/.netlify/functions/lead', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(data)})
       .then(function(r){ return r.json().then(function(j){ if(!r.ok || !j.ok) throw new Error(j.error || r.status); }); })
       .then(function(){
         track('Lead', leadParams, false, user);   // главная конверсия тимбилдинга — отправленная форма
-        $('qDoneText').textContent = 'Свяжемся с вами ' + (answers.channel === 'Звонок' ? 'по телефону' : 'в ' + answers.channel) + ' в ближайшее время.';
         goPane('done');
       })
-      .catch(function(){
-        $('qFallback').href = TG + encodeURIComponent(tgFallbackText());
-        goPane('fail');
-      })
-      .then(function(){ btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+      .catch(function(){ goPane('fail'); })
+      .then(function(){ btn.disabled = false; btn.textContent = t('submit'); });
   });
+  $('qDoneTg').addEventListener('click', function(){ px('trackCustom','TelegramClick',{format:'team', after:'quiz'}); });
   $('qFallback').addEventListener('click', function(){
-    px('track','Lead', {content_name:'Тимбилдинг', content_category:'teambuilding', game:game, people:answers.people, when:answers.when, channel:'Telegram (fallback)'});
+    px('track','Lead', {content_name:'Тимбилдинг', content_category:'teambuilding', people:answers.people, lang:lang, channel:'Telegram (fallback)'});
   });
   // Остальные клики: Telegram / Instagram / карта
   document.querySelectorAll('[data-track]').forEach(function(a){
     a.addEventListener('click', function(){
-      var ev = a.dataset.track, p = {format:document.body.dataset.slide};
+      var ev = a.dataset.track, p = {format:document.body.dataset.slide, lang:lang};
       if(ev === 'FindLocation') px('track','FindLocation', p); else px('trackCustom', ev, p);
     });
   });
   // Вовлечённость: 30 секунд на странице
-  setTimeout(function(){ px('trackCustom','Engaged30s',{format:document.body.dataset.slide}); }, 30000);
-  // Ссылка из рекламы: ...#mafia или ...#team открывает нужный формат
+  setTimeout(function(){ px('trackCustom','Engaged30s',{format:document.body.dataset.slide, lang:lang}); }, 30000);
+
+  // Язык: ?lang=pl в ссылке рекламы → выбор пользователя → RU по умолчанию
+  var qLang = new URLSearchParams(location.search).get('lang'), saved = null;
+  try{ saved = localStorage.getItem('lang'); }catch(e){}
+  setLang(qLang || saved || 'ru');
+  // Формат: ...#mafia или ...#team
   var h = location.hash.replace('#','');
   show(h === 'team' || h === 'teambuilding' ? 'team' : 'mafia');
-  updateLinks();
 </script>
 </body>
 </html>
