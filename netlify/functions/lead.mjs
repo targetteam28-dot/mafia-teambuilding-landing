@@ -14,12 +14,9 @@ const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt
 const field = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 // ---- Проверка ответов (та же логика, что в форме на сайте) ----
-const OPTIONS = {
-  people: ['10–20 человек', '20–40 человек', '40–60 человек'],
-  when: ['В этом месяце', 'В следующем месяце', 'Пока выбираем дату'],
-  channel: ['Telegram', 'WhatsApp', 'Звонок'],
-  game: ['CS2', 'Dota', 'FC'],
-};
+// Квиз из 2 шагов: «сколько человек» + имя и контакт. Значения приходят по-русски при любом языке сайта.
+const PEOPLE = ['10–20 человек', '20–40 человек', '40–60 человек'];
+const LANGS = { ru: 'RU', pl: 'PL' };
 // Мобильные коды: Польша (+48) и Украина (+380)
 const PL = ['45', '50', '51', '53', '57', '60', '66', '69', '72', '73', '78', '79', '88'];
 const UA = ['39', '50', '63', '66', '67', '68', '73', '89', '91', '92', '93', '94', '95', '96', '97', '98', '99'];
@@ -64,13 +61,12 @@ export function normName(s) {
 }
 
 // Контакт: для Telegram — ник или номер, для WhatsApp/звонка — только номер
-export function normContact(channel, s) {
+// Контакт: мобильный номер или ник в Telegram
+export function normContact(s) {
   const phone = normPhone(s);
   if (phone) return { contact: phone, type: 'phone' };
-  if (channel === 'Telegram') {
-    const tg = normTelegram(s);
-    if (tg) return { contact: tg, type: 'telegram' };
-  }
+  const tg = normTelegram(s);
+  if (tg) return { contact: tg, type: 'telegram' };
   return null;
 }
 
@@ -83,15 +79,12 @@ async function sendTelegram(lead, utm) {
     '🎮 <b>Новая заявка: кибертурнир (тимбилдинг)</b>',
     '',
     `👥 Людей: <b>${esc(lead.people || '—')}</b>`,
-    `📅 Когда: <b>${esc(lead.when || '—')}</b>`,
-    `🕹 Игра: <b>${esc(lead.game || '—')}</b>`,
-    `📞 Связаться через: <b>${esc(lead.channel || '—')}</b>`,
+    `🌐 Язык сайта: <b>${esc(lead.lang)}</b>`,
     '',
     `🙋 Имя: <b>${esc(lead.name)}</b>`,
     lead.contactType === 'telegram'
       ? `✉️ Telegram: <a href="https://t.me/${esc(lead.contact.slice(1))}">${esc(lead.contact)}</a>`
-      : `📱 Телефон: <b>${esc(lead.contact)}</b>` +
-        (lead.channel === 'WhatsApp' ? ` · <a href="https://wa.me/${lead.contact.replace(/\D/g, '')}">написать в WhatsApp</a>` : ''),
+      : `📱 Телефон: <b>${esc(lead.contact)}</b>`,
     utm.line ? '' : null,
     utm.line ? `📊 Реклама: ${esc(utm.line)}` : null,
   ].filter((l) => l !== null).join('\n');
@@ -122,7 +115,7 @@ async function sendSheet(lead, utm) {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'content-type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ secret: process.env.SHEET_SECRET || '', ...lead, ...utm.params }),
+      body: JSON.stringify({ secret: process.env.SHEET_SECRET || '', ...lead, ...utm.params, utm_source: utm.params.utm_source || 'сайт ' + lead.lang }),
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) {
@@ -153,24 +146,24 @@ export default async (req, context) => {
 
   const lead = {
     people: field(b.people, 40),
-    when: field(b.when, 40),
-    channel: field(b.channel, 30),
-    game: field(b.game, 20),
     name: field(b.name, 60),
     contact: field(b.contact, 60),
     page: field(b.page, 300),
+    lang: LANGS[field(b.lang, 5)] || 'RU',
   };
-  // Все ответы квиза обязательны и только из списка вариантов
-  for (const k of Object.keys(OPTIONS)) {
-    if (!OPTIONS[k].includes(lead[k])) return json(400, { ok: false, error: 'answers', field: k });
-  }
+  if (!PEOPLE.includes(lead.people)) return json(400, { ok: false, error: 'answers', field: 'people' });
   const name = normName(lead.name);
   if (!name) return json(400, { ok: false, error: 'name' });
-  const contact = normContact(lead.channel, lead.contact);
+  const contact = normContact(lead.contact);
   if (!contact) return json(400, { ok: false, error: 'contact' });
   lead.name = name;
   lead.contact = contact.contact;
   lead.contactType = contact.type;
+  // Колонки таблицы остаются прежними: «Коли» и «Гра» в квизе больше не спрашиваем,
+  // язык сайта пишем в «Платформа» (если нет utm_source), «Як звʼязатись» — тип контакта
+  lead.when = '';
+  lead.game = '';
+  lead.channel = contact.type === 'telegram' ? 'Telegram' : 'Телефон';
 
   const utm = { params: { utm_source: '', utm_campaign: '', utm_content: '' }, line: '' };
   try {
