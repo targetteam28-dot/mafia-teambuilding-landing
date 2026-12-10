@@ -3,159 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Мафия и тимбилдинг в Варшаве</title>
-<meta name="description" content="Мафия и кибертурниры для офиса в Варшаве · Mafia i turnieje e-sportowe dla firm w Warszawie.">
+<title>Кибертурнир для офиса в Варшаве — Catharsis Gaming Club</title>
+<meta name="description" content="Кибертурнир для офиса в Варшаве · Turniej e-sportowy dla firm w Warszawie — Catharsis Gaming Club.">
+<meta property="og:title" content="Catharsis Gaming Club — кибертурнир для офиса">
+<meta property="og:image" content="https://mafia-teambuilding-warsaw.netlify.app/assets/og-image.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --bg:#2a0a0e; --bg2:#120305; --accent:#e23a4e; --glow:rgba(226,58,78,.35); --ink:#fff; --soft:rgba(255,255,255,.72); --glass:rgba(255,255,255,.12); }
-  body[data-slide="team"]{ --bg:#0f2f33; --bg2:#061316; --accent:#d4ff3a; --glow:rgba(80,220,210,.3); }
+  :root{color-scheme:dark;--bg:#000;--pan:#060e11;--pan2:#0b1a1f;--line:rgba(12,207,239,.24);--ink:#fff;--soft:#94acb5;--cy:#0ccfef;--mi:#32f0aa;--grad:linear-gradient(90deg,#0ccfef,#32f0aa);--cut:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg2);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font:16px/1.55 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  h1,h2,h3{font-family:Unbounded,Montserrat,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;line-height:1.08;text-wrap:balance}
+  :focus-visible{outline:2px solid var(--mi);outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;position:relative}
+  .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+  .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-  .stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;
-    background:radial-gradient(ellipse 70% 75% at 50% 48%,var(--bg) 0%,var(--bg2) 100%);transition:background .8s ease}
-  .stage::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .btn,.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;background:var(--grad);color:#00141a;clip-path:var(--cut);font-weight:700;font-size:15px;white-space:nowrap;transition:filter .2s}
+  .btn:hover,.cta:hover{filter:brightness(1.12)}
+  .btn svg,.cta svg{width:18px;height:18px}
+  .btn.ghost{background:var(--pan2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 
-  /* Верх */
-  .top{position:relative;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:24px 40px}
-  .nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px)}
-  .nav button,.nav a{padding:9px 18px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:background .3s,color .3s}
-  .nav button.on{background:#fff;color:#111}
-  .icons{justify-self:end;display:flex;gap:10px}
-  .ic{width:38px;height:38px;border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:background .3s}
-  .ic:hover{background:rgba(255,255,255,.22)}
-  .ic svg{width:17px;height:17px}
+  .top{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;gap:10px;height:64px;padding:0 max(4vw,12px)}
+  .logo{display:flex;align-items:center;gap:10px;flex:none}
+  .logo .mk{width:36px;height:auto}.logo .wm{height:22px;width:auto}
+  .icons{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .ic{width:42px;height:42px;display:grid;place-items:center;color:var(--cy);background:var(--pan2);box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--cut);transition:background .2s,color .2s}
+  .ic:hover{background:var(--grad);color:#00141a}
+  .ic svg{width:19px;height:19px}
+  .lang{display:flex;box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--cut);margin-left:4px}
+  .lang button{min-width:42px;min-height:42px;color:var(--soft);font-weight:700;font-size:13px}
+  .lang button.on{background:var(--grad);color:#00141a}
 
-  /* Слайд */
-  .slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(300px,.95fr) minmax(360px,1.6fr) minmax(200px,.7fr);align-items:center;gap:24px;padding:110px 40px 90px;
-    opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-  .slide.on{opacity:1;visibility:visible;transition:opacity .6s ease}
-  .left{max-width:440px}
-  .arrows{display:flex;gap:8px;margin-bottom:26px}
-  .arrows button{width:34px;height:34px;border-radius:50%;background:var(--glass);display:grid;place-items:center;transition:background .3s}
-  .arrows button:hover{background:rgba(255,255,255,.24)}
-  .arrows svg{width:14px;height:14px}
-  .kicker{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  h1{font-size:clamp(36px,4.4vw,62px);font-weight:600;line-height:1.05;letter-spacing:-.01em}
-  .text{margin:22px 0 30px;font-size:15px;line-height:1.65;color:var(--soft);max-width:400px}
-  .cta{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;padding:15px 24px 15px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .3s}
-  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px rgba(0,0,0,.6)}
-  .cta svg{width:18px;height:18px;color:#29a9eb}
-  .cta .arr{width:14px;height:14px;color:#111}
+  .hero{position:relative;overflow:hidden}
+  .rib{position:absolute;top:0;right:0;width:min(62%,760px);height:100%;max-height:1100px;background:url(assets/ribbons.jpg) right top/cover no-repeat;-webkit-mask-image:linear-gradient(to left,#000 35%,transparent 95%);mask-image:linear-gradient(to left,#000 35%,transparent 95%);opacity:.85;pointer-events:none}
+  .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mi);margin-bottom:14px}
+  h1{font-size:clamp(32px,4.8vw,56px)}
+  .text{color:#d3e3e8;max-width:52ch;margin:18px 0 0;font-size:17px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+  .chip{padding:8px 14px;background:rgba(0,0,0,.6);box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--cut);font-size:14px;font-weight:600;white-space:nowrap}
+  .chip b{color:var(--mi)}
+  .photo{position:relative;background:rgba(6,14,17,.92);border:1px solid var(--line);border-radius:6px;padding:10px}
+  .photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+  .photo .big{position:absolute;left:-14px;bottom:22px;padding:12px 18px;background:#000;border:1px solid var(--line);border-radius:6px}
+  .photo .big b{display:block;font-family:Unbounded,Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1.1}
+  .photo .big span{font-size:13px;color:var(--soft)}
 
-  .center{position:relative;display:grid;place-items:center;height:100%}
-  .obj{display:block;width:100%;max-width:640px;aspect-ratio:4/3;object-fit:cover;border-radius:28px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),0 0 90px -20px var(--glow);animation:float 6s ease-in-out infinite}
-    animation:float 6s ease-in-out infinite}
-  .shadow{width:60%;height:24px;margin-top:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);animation:shadow 6s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-12px)}}
-  @keyframes shadow{50%{transform:scaleX(.9);opacity:.75}}
-  .slide.on .obj{animation:in .9s cubic-bezier(.2,.7,.2,1),float 6s ease-in-out .9s infinite}
-  @keyframes in{from{opacity:0;transform:scale(.92) translateY(20px)}}
-  .slide.on .left>*,.slide.on .right>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
-  .slide.on .left>*:nth-child(2),.slide.on .right>*:nth-child(2){animation-delay:.06s}
-  .slide.on .left>*:nth-child(3),.slide.on .right>*:nth-child(3){animation-delay:.12s}
-  .slide.on .left>*:nth-child(4),.slide.on .right>*:nth-child(4){animation-delay:.18s}
-  .slide.on .left>*:nth-child(5){animation-delay:.24s}
+  .how{background:var(--pan);border-block:1px solid var(--line)}
+  .tw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,64px);align-items:center}
+  h2{font-size:clamp(26px,3.6vw,40px)}
+  .cards{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0 24px}
+  .cards li{background:#000;border:1px solid var(--line);border-radius:6px;padding:18px;font-size:14px;color:#cfdde2;transition:border-color .2s}
+  .cards li:hover{border-color:var(--cy)}
+  .cards b{display:block;font-family:Unbounded,Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:22px;line-height:1.2;margin-bottom:8px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .goth{width:clamp(70px,7vw,96px);height:auto;filter:drop-shadow(0 0 24px rgba(12,207,239,.35))}
+
+  .foot{border-top:1px solid var(--line);padding:28px 16px calc(28px + env(safe-area-inset-bottom));text-align:center;color:var(--soft);font-size:13px}
+  .foot img{height:64px;width:auto;display:block;margin:0 auto 10px}
+  .foot a{display:inline-flex;align-items:center;gap:6px;color:var(--cy)}
+  .foot svg{width:15px;height:15px}
+  .mbar{display:none}
+
+  @media (max-width:900px){
+    .hgrid{grid-template-columns:1fr}
+    .rib{width:100%;height:520px;opacity:.5}
+    .cards{grid-template-columns:1fr 1fr}
+    .tw{grid-template-columns:1fr}.goth{display:none}
+    .photo .big{left:10px;bottom:10px}
+    .mbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(0,0,0,.94);border-top:2px solid var(--cy)}
+    .mbar .cta{width:100%}
+    body{padding-bottom:76px}
+  }
+  @media (max-width:640px){.logo .wm{display:none}.ic{width:40px;height:40px}.hero .cta.main{width:100%}}
+  @media (max-width:420px){.cards{grid-template-columns:1fr}}
   @keyframes up{from{opacity:0;transform:translateY(16px)}}
 
-  .right{justify-self:end;text-align:right}
-  .big{font-size:clamp(40px,4vw,58px);font-weight:600;line-height:1}
-  .big-sub{font-size:13px;color:var(--soft);margin-top:8px}
-  .label{font-size:12px;color:var(--soft);margin:30px 0 12px}
-  .chips{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-  .chip{min-width:52px;height:52px;padding:0 14px;border-radius:999px;background:var(--glass);display:grid;place-items:center;font-size:13px;font-weight:600;transition:background .3s,color .3s}
-  button.chip:hover{background:rgba(255,255,255,.22)}
-  .chip.on{background:#fff;color:#111}
-
-  .feats{list-style:none;display:grid;gap:12px;margin-top:26px;font-size:14px;line-height:1.35;color:var(--soft)}
-  .feats li{display:flex;align-items:center;justify-content:flex-end;gap:10px}
-  .feats li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent)}
-  .feats b{color:#fff;font-weight:600}
-  .lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--glass)}
-  .lang button{padding:8px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;transition:background .3s,color .3s}
-  .lang button.on{background:#fff;color:#111}
-
-  .foot{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap;transition:color .3s}
-  .foot:hover{color:#fff}
-  .foot svg{width:16px;height:16px}
-
-  /* Мобильная версия */
-  @media (max-width:900px){
-    .top{grid-template-columns:auto 1fr;padding:16px;gap:10px}
-    .nav{grid-column:1/-1;grid-row:2;justify-self:center}
-    .nav a{display:none}
-    .stage{min-height:auto}
-    .slide{position:relative;display:none;grid-template-columns:1fr;gap:0;padding:6px 16px 36px;text-align:left}
-    .slide.on{display:grid}
-    .left{max-width:none;order:1}
-    .arrows{display:none}
-    .center{order:2;margin:24px 0 0}
-    .obj{border-radius:20px}
-    .shadow{display:none}
-    .right{order:3;justify-self:stretch;text-align:left;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
-    .right>div:first-child{width:100%;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
-    .big{font-size:40px}
-    .big-sub{margin:0}
-    .right .label{display:none}
-    .chips{justify-content:flex-start}
-    .chip{height:42px;min-width:42px}
-    .feats{width:100%;margin-top:6px;gap:10px}
-    .feats li{justify-content:flex-start}
-    .text{margin:16px 0 0}
-    .left .cta{display:none}
-    .mcta{order:4;position:sticky;bottom:14px;z-index:6;margin-top:22px}
-    .mcta .cta{box-shadow:0 12px 30px -8px rgba(0,0,0,.7)}
-    .mcta .cta{display:flex;justify-content:center;width:100%;padding:17px 20px}
-    .foot{position:static;transform:none;justify-content:center}
-    .bottom{display:flex;justify-content:center;padding:6px 16px 28px}
-  }
-  @media (min-width:901px){ .mcta{display:none} .bottom{display:contents} }
-  /* Квиз тимбилдинга */
-  .quiz{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(3,10,12,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
+  /* Квиз */
+  .quiz{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
   .quiz.open{opacity:1}
   .quiz[hidden]{display:none}
-  .q-card{position:relative;width:min(520px,100%);max-height:calc(100svh - 32px);overflow:auto;background:linear-gradient(180deg,#123236,#0a1c1f);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:26px 26px 24px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);transform:translateY(14px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .q-card{position:relative;width:min(520px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:26px 26px 24px;box-shadow:0 40px 90px -30px rgba(12,207,239,.25);transform:translateY(14px);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
   .quiz.open .q-card{transform:none}
   .q-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-  .q-step{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#d4ff3a}
-  .q-close{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);font-size:20px;line-height:1;display:grid;place-items:center}
-  .q-close:hover{background:rgba(255,255,255,.2)}
-  .q-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
-  .q-bar i{display:block;height:100%;width:25%;background:#d4ff3a;border-radius:4px;transition:width .35s ease}
+  .q-step{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mi)}
+  .q-close{width:38px;height:38px;background:var(--pan2);box-shadow:inset 0 0 0 1px var(--line);clip-path:var(--cut);font-size:20px;line-height:1;display:grid;place-items:center;color:var(--cy)}
+  .q-bar{height:4px;background:rgba(12,207,239,.14);overflow:hidden;margin-bottom:22px}
+  .q-bar i{display:block;height:100%;width:25%;background:var(--grad);transition:width .35s ease}
   .q-pane{display:none}
   .q-pane.on{display:block;animation:up .4s cubic-bezier(.2,.7,.2,1)}
-  .q-pane h3{font-size:clamp(21px,3vw,26px);font-weight:600;line-height:1.2;margin-bottom:18px}
+  .q-pane h3{font-size:clamp(19px,2.6vw,23px);margin-bottom:18px}
   .q-opts{display:grid;gap:10px}
-  .q-opts button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:16px;font-weight:600;text-align:left;transition:background .2s,border-color .2s,transform .15s}
-  .q-opts button::after{content:"→";opacity:.4;transition:opacity .2s,transform .2s}
-  .q-opts button:hover{background:rgba(255,255,255,.13);border-color:rgba(212,255,58,.5)}
+  .q-opts button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 18px;border-radius:4px;background:#000;border:1px solid var(--line);font-size:16px;font-weight:600;text-align:left;transition:border-color .2s,background .2s}
+  .q-opts button::after{content:"→";color:var(--cy);opacity:.5;transition:opacity .2s,transform .2s}
+  .q-opts button:hover{border-color:var(--cy);background:var(--pan2)}
   .q-opts button:hover::after{opacity:1;transform:translateX(3px)}
-  .q-opts button.sel{background:#d4ff3a;color:#0b0c0c;border-color:#d4ff3a}
+  .q-opts button.sel{background:var(--grad);color:#00141a;border-color:transparent}
+  .q-opts button.sel::after{color:#00141a}
   .q-sum{font-size:13px;color:var(--soft);margin:-8px 0 18px}
   .q-field{display:block;margin-bottom:12px}
-  .q-field span{display:block;font-size:12px;color:var(--soft);margin-bottom:6px}
-  .q-field input{width:100%;height:52px;padding:0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:500 16px Montserrat,sans-serif;outline:none;transition:border-color .2s,background .2s}
-  .q-field input:focus{border-color:#d4ff3a;background:rgba(255,255,255,.09)}
+  .q-field span{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
+  .q-field input{width:100%;height:52px;padding:0 16px;border-radius:4px;border:1px solid var(--line);background:#000;color:#fff;font:500 16px Montserrat,sans-serif;outline:none;transition:border-color .2s}
+  .q-field input:focus{border-color:var(--cy)}
   .q-field input.bad{border-color:#ff5c6c}
   .q-err{min-height:18px;font-size:13px;color:#ff8a96;margin:-2px 0 10px}
   .q-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-  .q-submit{width:100%;justify-content:center;padding:17px 20px;border:0;cursor:pointer}
+  .q-submit{width:100%;border:0;cursor:pointer}
   .q-submit[disabled]{opacity:.6;cursor:wait}
-  .q-note{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin-top:12px;line-height:1.5}
+  .q-note{font-size:11px;color:var(--soft);text-align:center;margin-top:12px;line-height:1.5}
   .q-back{margin-top:16px;font-size:13px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
   .q-back[hidden]{display:none}
   .q-done{text-align:center;padding:10px 0 4px}
-  .q-done .ok{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:#d4ff3a;color:#0b0c0c;display:grid;place-items:center;font-size:30px;font-weight:700}
+  .q-done .ok{width:64px;height:64px;margin:0 auto 18px;background:var(--grad);clip-path:var(--cut);color:#00141a;display:grid;place-items:center;font-size:30px;font-weight:700}
   .q-done p{color:var(--soft);margin:-6px 0 22px;line-height:1.6}
-  .q-done .cta{justify-content:center}
   @media (max-width:600px){
     .quiz{place-items:end center;padding:0}
-    .q-card{width:100%;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:92svh}
+    .q-card{width:100%;border-radius:6px 6px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:92svh}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -194,7 +162,7 @@
   n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq.disablePushState = true; // переключение слайдов (#mafia/#team) не считается новым PageView
+  fbq.disablePushState = true;
   fbq('init', PIXEL_ID);
 
   // Microsoft Clarity
@@ -209,68 +177,46 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4194705274189334&ev=PageView&noscript=1" alt=""></noscript>
 <!-- /Аналитика -->
 </head>
-<body data-slide="mafia">
-<main class="stage">
-  <header class="top">
-    <span></span>
-    <nav class="nav">
-      <button data-go="mafia" class="on" data-i18n="navMafia">Мафия</button>
-      <button data-go="team" data-i18n="navTeam">Тимбилдинг</button>
-      <a data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" data-i18n="navContacts">Контакты</a>
-    </nav>
-    <div class="icons">
-      <div class="lang" role="group" aria-label="Язык / Język"><button type="button" data-lang="ru" class="on">RU</button><button type="button" data-lang="pl">PL</button></div>
-      <a class="ic" data-track="InstagramClick" href="https://www.instagram.com/catharsis_gaming_club/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-      <a class="ic" data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg></a>
-    </div>
-  </header>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#" aria-label="Catharsis Gaming Club"><img class="mk" src="assets/logo-mark.png" alt=""><img class="wm" src="assets/logo-wordmark.png" alt="Catharsis Gaming Club"></a>
+  <div class="icons">
+    <a class="ic" data-track="FindLocation" href="https://maps.google.com/?q=Al.+Jerozolimskie+63,+Warszawa" target="_blank" rel="noopener" aria-label="Al. Jerozolimskie 63"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+    <a class="ic" data-track="InstagramClick" href="https://www.instagram.com/catharsis_gaming_club/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+    <a class="ic" data-track="TelegramClick" href="https://t.me/catharsisgaming" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg></a>
+    <div class="lang" role="group" aria-label="Язык / Język"><button type="button" data-lang="ru" class="on">RU</button><button type="button" data-lang="pl">PL</button></div>
+  </div>
+</div></header>
 
-  <!-- МАФИЯ -->
-  <section class="slide on" id="mafia" data-name="mafia">
-    <div class="left">
-      <div class="arrows"><button data-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button><button data-next aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button></div>
-      <div class="kicker" data-i18n="mKicker">Для клубов и организаторов мафии</div>
-      <h1 data-i18n-html="mTitle">Проводите мафию у&nbsp;нас</h1>
-      <p class="text" data-i18n="mText">Приводите свой клуб — мы даём площадку: большой игровой стол, приглушённый свет и музыку под атмосферу. Вы ведёте игру, мы обо всём остальном.</p>
-      <a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg><span data-i18n="mCta">Рассчитать стоимость в Telegram</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
-    </div>
-    <div class="center"><img class="obj" src="img/mafia.jpg" alt="" data-i18n-alt="mAlt"><div class="shadow"></div></div>
-    <div class="right">
-      <div><div class="big">∞</div><div class="big-sub" data-i18n="mBigSub">играете без ограничений по времени</div></div>
-      <ul class="feats">
-        <li data-i18n-html="mF1">Время игры — <b>договорное</b></li>
-        <li data-i18n-html="mF2">Оплата — <b>депозитом</b></li>
-        <li data-i18n-html="mF3">Стоимость — <b>рассчитаем в Telegram</b></li>
-      </ul>
-    </div>
-    <div class="mcta"><a class="cta" data-goal="mafia" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.3l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg><span data-i18n="mCta">Рассчитать стоимость в Telegram</span></a></div>
-  </section>
-
-  <!-- ТИМБИЛДИНГ -->
-  <section class="slide" id="team" data-name="team">
-    <div class="left">
-      <div class="arrows"><button data-prev aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 6-6 6 6 6"/></svg></button><button data-next aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<main>
+  <section class="band hero" id="team"><div class="rib" aria-hidden="true"></div><div class="wrap hgrid">
+    <div>
       <div class="kicker" data-i18n="tKicker">Кибертурнир для офиса</div>
       <h1 data-i18n="tTitle">Чей отдел сильнее?</h1>
       <p class="text" data-i18n="tText">Корпоратив, который запомнят: команды из разных отделов, турнирная сетка, судейство и награждение кубком. Вы приводите коллег — мы проводим турнир.</p>
-      <a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
+      <div class="chips"><span class="chip" data-i18n-html="tF1">Игры: <b>CS2 · Dota 2 · EA FC</b></span><span class="chip" data-i18n-html="tF2"><b>Турнирная сетка</b> и судья</span><span class="chip" data-i18n-html="tF3">В финале — <b>кубок 🏆</b></span></div>
+      <a class="cta main" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <div class="center"><img class="obj" src="img/teambuilding.jpg" alt="" data-i18n-alt="tAlt"><div class="shadow"></div></div>
-    <div class="right">
-      <div><div class="big">10–60</div><div class="big-sub" data-i18n="tBigSub">участников турнира</div></div>
-      <ul class="feats">
-        <li data-i18n-html="tF1">Игры: <b>CS2 · Dota 2 · EA FC</b></li>
-        <li data-i18n-html="tF2"><b>Турнирная сетка</b> и судья</li>
-        <li data-i18n-html="tF3">В финале — <b>кубок 🏆</b></li>
-      </ul>
-    </div>
-    <div class="mcta"><a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span></a></div>
-  </section>
+    <div class="photo"><img src="img/teambuilding.jpg" alt="" data-i18n-alt="tAlt"><div class="big"><b class="gt">10–60</b><span data-i18n="tBigSub">участников турнира</span></div></div>
+  </div></section>
 
-  <div class="bottom">
-    <a class="foot" data-track="FindLocation" href="https://maps.google.com/?q=Al.+Jerozolimskie+63,+Warszawa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="address">Al. Jerozolimskie 63, Варшава</span></a>
-  </div>
+  <section class="band how"><div class="wrap tw">
+    <div>
+      <h2 data-i18n="howTitle">Как проходит турнир</h2>
+      <ul class="cards">
+        <li><b>01</b><span data-i18n="how1">Делим коллег на команды по отделам</span></li>
+        <li><b>02</b><span data-i18n="how2">Турнирная сетка и судья от клуба</span></li>
+        <li><b>03</b><span data-i18n="how3">Игровые ПК 360 Hz и PS5 Pro</span></li>
+        <li><b>04</b><span data-i18n="how4">Финал и награждение кубком</span></li>
+      </ul>
+      <a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 6 6 6-6 6"/></svg></a>
+    </div>
+    <img class="goth" src="assets/gothic-wordmark.png" alt="">
+  </div></section>
 </main>
+
+<footer class="foot"><img src="assets/logo-full.png" alt="Catharsis Gaming Club"><a data-track="FindLocation" href="https://maps.google.com/?q=Al.+Jerozolimskie+63,+Warszawa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i18n="address">Al. Jerozolimskie 63, Варшава</span></a> · 24/7</footer>
+<div class="mbar"><a class="cta" data-goal="teambuilding" href="#"><span data-i18n="tCta">Узнать цену за 1 минуту</span></a></div>
 
 <div class="quiz" id="quiz" hidden role="dialog" aria-modal="true">
   <div class="q-card">
@@ -312,11 +258,8 @@
   // ---------- Тексты RU / PL ----------
   var I18N = {
     ru: {
-      title: 'Мафия и тимбилдинг в Варшаве', navMafia: 'Мафия', navTeam: 'Тимбилдинг', navContacts: 'Контакты',
-      mKicker: 'Для клубов и организаторов мафии', mTitle: 'Проводите мафию у&nbsp;нас',
-      mText: 'Приводите свой клуб — мы даём площадку: большой игровой стол, приглушённый свет и музыку под атмосферу. Вы ведёте игру, мы обо всём остальном.',
-      mCta: 'Рассчитать стоимость в Telegram', mAlt: 'Стол для мафии со свечами и масками', mBigSub: 'играете без ограничений по времени',
-      mF1: 'Время игры — <b>договорное</b>', mF2: 'Оплата — <b>депозитом</b>', mF3: 'Стоимость — <b>рассчитаем в Telegram</b>',
+      title: 'Кибертурнир для офиса в Варшаве — Catharsis Gaming Club',
+      howTitle: 'Как проходит турнир', how1: 'Делим коллег на команды по отделам', how2: 'Турнирная сетка и судья от клуба', how3: 'Игровые ПК 360 Hz и PS5 Pro', how4: 'Финал и награждение кубком',
       tKicker: 'Кибертурнир для офиса', tTitle: 'Чей отдел сильнее?',
       tText: 'Корпоратив, который запомнят: команды из разных отделов, турнирная сетка, судейство и награждение кубком. Вы приводите коллег — мы проводим турнир.',
       tCta: 'Узнать цену за 1 минуту', tAlt: 'Коллеги радуются победе на кибертурнире', tBigSub: 'участников турнира',
@@ -333,15 +276,11 @@
       errName: 'Напишите ваше настоящее имя — только буквы, например «Анна»',
       errContact: 'Укажите ник в Telegram (например @anna_k) или мобильный номер Польши (+48) / Украины (+380)',
       peopleSum: 'Участников: {v}',
-      tgMafia: 'Здравствуйте, хочу провести мафию у вас. Подскажите, пожалуйста, стоимость',
       tgTeam: 'Здравствуйте, хочу заказать кибертурнир для команды.\nЛюдей: {people}\nИмя: {name}\nКонтакт: {contact}'
     },
     pl: {
-      title: 'Mafia i integracja firmowa w Warszawie', navMafia: 'Mafia', navTeam: 'Integracja', navContacts: 'Kontakt',
-      mKicker: 'Dla klubów i organizatorów mafii', mTitle: 'Organizujcie mafię u&nbsp;nas',
-      mText: 'Przyprowadźcie swój klub — my zapewniamy miejsce: duży stół do gry, przyciemnione światło i muzykę budującą klimat. Wy prowadzicie grę, my zajmujemy się resztą.',
-      mCta: 'Zapytaj o cenę na Telegramie', mAlt: 'Stół do gry w mafię ze świecami i maskami', mBigSub: 'gracie bez limitu czasu',
-      mF1: 'Czas gry — <b>do uzgodnienia</b>', mF2: 'Płatność — <b>w formie depozytu</b>', mF3: 'Cena — <b>wycenimy na Telegramie</b>',
+      title: 'Turniej e-sportowy dla firmy w Warszawie — Catharsis Gaming Club',
+      howTitle: 'Jak wygląda turniej', how1: 'Dzielimy współpracowników na drużyny według działów', how2: 'Drabinka turniejowa i sędzia z klubu', how3: 'Komputery 360 Hz i PS5 Pro', how4: 'Finał i wręczenie pucharu',
       tKicker: 'Turniej e-sportowy dla firmy', tTitle: 'Który dział jest najlepszy?',
       tText: 'Integracja, którą wszyscy zapamiętają: drużyny z różnych działów, drabinka turniejowa, sędzia i wręczenie pucharu. Wy przyprowadzacie współpracowników — my prowadzimy turniej.',
       tCta: 'Poznaj cenę w 1 minutę', tAlt: 'Współpracownicy cieszą się ze zwycięstwa w turnieju', tBigSub: 'uczestników turnieju',
@@ -358,7 +297,6 @@
       errName: 'Wpisz swoje prawdziwe imię — same litery, np. „Anna”',
       errContact: 'Podaj nick na Telegramie (np. @anna_k) lub numer komórkowy z Polski (+48) / Ukrainy (+380)',
       peopleSum: 'Uczestników: {v}',
-      tgMafia: 'Dzień dobry, chcę zorganizować u Was mafię. Ile to kosztuje?',
       tgTeam: 'Dzień dobry, chcę zamówić turniej e-sportowy dla zespołu.\nOsób: {people}\nImię: {name}\nKontakt: {contact}'
     }
   };
@@ -378,12 +316,11 @@
     try{ localStorage.setItem('lang', lang); }catch(e){}
     if(history.replaceState){ var u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); }
     try{ if(window.clarity) clarity('set', 'lang', lang); }catch(e){}
-    updateLinks();
     if(!quiz.hidden) goPane(curPane);
     if(byUser) px('trackCustom', 'SwitchLanguage', {lang: lang});
   }
 
-  // ---------- Слайды и ссылки ----------
+  // ---------- Ссылки ----------
   var TG = 'https://t.me/catharsisgaming?text=';
   var answers = {}, curPane = 'people';
   var $ = function(id){ return document.getElementById(id); };
@@ -391,34 +328,10 @@
   function tgTeamText(){
     return t('tgTeam', {people: peopleLabel(answers.people), name: $('qName').value.trim() || '—', contact: $('qContact').value.trim() || '—'});
   }
-  function updateLinks(){
-    document.querySelectorAll('.cta[data-goal="mafia"]').forEach(function(a){ a.href = TG + encodeURIComponent(t('tgMafia')); });
-  }
-  var order = ['mafia','team'];
-  var NAMES = {mafia:'Мафия', team:'Тимбилдинг', teambuilding:'Тимбилдинг'};
   function px(type, name, params){ track(name, params, type === 'trackCustom'); }
-  var seen = {};
-  function show(id, byUser){
-    if(order.indexOf(id) < 0) id = 'mafia';
-    document.body.dataset.slide = id;
-    document.querySelectorAll('.slide').forEach(function(s){ s.classList.toggle('on', s.id === id); });
-    document.querySelectorAll('.nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.go === id); });
-    if(history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#' + id);
-    try{ if(window.clarity) clarity('set', 'format', id); }catch(e){}
-    if(!seen[id]){ seen[id] = 1; px('track','ViewContent',{content_name:NAMES[id], content_category:id, content_type:'service'}); }
-    if(byUser) px('trackCustom','SwitchFormat',{format:id});
-  }
-  function step(){ show(document.body.dataset.slide === 'mafia' ? 'team' : 'mafia', true); }
-  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick = function(){ show(b.dataset.go, true); }; });
-  document.querySelectorAll('[data-next],[data-prev]').forEach(function(b){ b.onclick = step; });
   document.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick = function(){ if(b.dataset.lang !== lang) setLang(b.dataset.lang, true); }; });
   document.querySelectorAll('.cta[data-goal]').forEach(function(a){
-    a.addEventListener('click', function(e){
-      if(a.dataset.goal === 'teambuilding'){ e.preventDefault(); openQuiz(); return; }
-      var p = {content_name:NAMES[a.dataset.goal], content_category:a.dataset.goal, lang:lang};
-      px('track','Lead', p);      // мафия: главная конверсия — переход в Telegram
-      px('track','Contact', p);
-    });
+    a.addEventListener('click', function(e){ e.preventDefault(); openQuiz(); });
   });
 
   // ---------- Квиз тимбилдинга (2 шага) ----------
@@ -537,20 +450,19 @@
   // Остальные клики: Telegram / Instagram / карта
   document.querySelectorAll('[data-track]').forEach(function(a){
     a.addEventListener('click', function(){
-      var ev = a.dataset.track, p = {format:document.body.dataset.slide, lang:lang};
+      var ev = a.dataset.track, p = {format:'team', lang:lang};
       if(ev === 'FindLocation') px('track','FindLocation', p); else px('trackCustom', ev, p);
     });
   });
   // Вовлечённость: 30 секунд на странице
-  setTimeout(function(){ px('trackCustom','Engaged30s',{format:document.body.dataset.slide, lang:lang}); }, 30000);
+  setTimeout(function(){ px('trackCustom','Engaged30s',{format:'team', lang:lang}); }, 30000);
 
   // Язык: ?lang=pl в ссылке рекламы → выбор пользователя → RU по умолчанию
   var qLang = new URLSearchParams(location.search).get('lang'), saved = null;
   try{ saved = localStorage.getItem('lang'); }catch(e){}
   setLang(qLang || saved || 'ru');
-  // Формат: ...#mafia или ...#team
-  var h = location.hash.replace('#','');
-  show(h === 'team' || h === 'teambuilding' ? 'team' : 'mafia');
+  try{ if(window.clarity) clarity('set', 'format', 'team'); }catch(e){}
+  px('track','ViewContent',{content_name:'Тимбилдинг', content_category:'team', content_type:'service'});
 </script>
 </body>
 </html>
